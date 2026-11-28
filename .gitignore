@@ -22,3 +22,6 @@ yarn-debug.log*
 pnpm-debug.log*
 .DS_Store
 Thumbs.db
+
+# Local project walkthrough (keep out of GitHub)
+/HACKATHON-PROJECT-GUIDE.md

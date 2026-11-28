@@ -4,7 +4,7 @@ BolKhata is a voice-first, browser-local udhaar ledger for small shops in India.
 
 **Live demo:** [bol-khata-ten.vercel.app](https://bol-khata-ten.vercel.app)
 
-Built for AI Vibeathon 2026, PromptWars round.
+Built for AI Vibeathon 2026 (PromptWars round). Extended for Scaler x Wispr Flow "India Runs on Voice", Round 2 (Livelihoods and small business): added one-command Docker Compose setup and updated documentation. The PromptWars version is tagged `promptwars-submission`.
 
 ## Screenshots
 
@@ -75,6 +75,20 @@ Run commands in the corresponding package directory:
 | `npm start` | `next start` | `node dist/index.js` |
 
 There is no root package manager command; `web` and `server` each have their own `package.json` and lockfile.
+
+## Run with Docker
+
+Install Docker Desktop (or Docker Engine with the Compose plugin), then run this from the repository root:
+
+```sh
+docker compose up --build
+```
+
+No `.env` file or API key is required. Compose builds the Next.js frontend and Express server with Node.js 20, then serves them at [http://localhost:3000](http://localhost:3000) and [http://localhost:4000](http://localhost:4000). The web screen loads even if the server is unavailable; parsing still works with the browser rules parser. Without `GEMINI_API_KEY`, the server returns the rules-only fallback response.
+
+Use Chrome or Edge for voice input. The microphone works on `localhost` (as well as on HTTPS deployments) when browser permission is granted. To enable optional AI parsing, copy the root `.env.example` to `.env`, add a Gemini key, and restart Compose. `NEXT_PUBLIC_API_URL` is a frontend build-time value; if you change it, rebuild the web image with `docker compose up --build`.
+
+To stop the services, press `Ctrl+C`, or run `docker compose down` from the repository root.
 
 ## Ledger and demo
 
