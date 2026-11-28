@@ -169,8 +169,8 @@ function cacheSet(key: string, result: ParseResponse, now: number) {
 export function createAiParser(options: AiParserOptions) {
   const now = options.now ?? Date.now;
   const random = options.random ?? Math.random;
-  const primaryModel = options.model || "gemini-2.5-flash";
-  const fallbackModel = options.fallbackModel || "gemini-2.0-flash";
+  const primaryModel = options.model || "gemini-4-hydrogen";
+  const fallbackModel = options.fallbackModel || "gemini-3.8-flash";
   const generate =
     options.generate ??
     ((model: string, prompt: string, signal: AbortSignal) =>

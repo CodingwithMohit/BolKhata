@@ -146,7 +146,7 @@ GEMINI_MODEL=
 GEMINI_FALLBACK_MODEL=
 ```
 
-`GEMINI_API_KEY` is optional. `GEMINI_MODEL` defaults to `gemini-2.5-flash`; `GEMINI_FALLBACK_MODEL` defaults to `gemini-2.0-flash`. In production, `FRONTEND_ORIGIN` is a comma-separated allowlist of complete frontend origins (scheme and host, no path), for example `https://bolkhata.vercel.app,https://bolkhata.example.com`. `http://localhost:3000` is added automatically outside production.
+`GEMINI_API_KEY` is optional. As of November 29, 2026, the server defaults to `gemini-4-hydrogen` with `gemini-3.8-flash` as its retry fallback. Google lists both stable model IDs as free-tier eligible and supports structured outputs for them ([Gemini 4 Hydrogen](https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen), [Gemini 3.8 Flash](https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash), [structured outputs](https://ai.google.dev/gemini-api/docs/structured-output)). Free-tier quotas are project-specific and may change; check [your active AI Studio limits](https://aistudio.google.com/rate-limit?timeRange=last-28-days). Google states that free-tier content may be used to improve its products, so review its [terms](https://ai.google.dev/gemini-api/docs/terms) before sending customer-related text. The model names can be overridden with `GEMINI_MODEL` and `GEMINI_FALLBACK_MODEL`. In production, `FRONTEND_ORIGIN` is a comma-separated allowlist of complete frontend origins (scheme and host, no path), for example `https://bolkhata.vercel.app,https://bolkhata.example.com`. `http://localhost:3000` is added automatically outside production.
 
 ## Deployment
 

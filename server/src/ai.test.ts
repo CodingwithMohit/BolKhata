@@ -81,6 +81,28 @@ describe("AI parsing fallback", () => {
     ]);
   });
 
+  it("uses the current free-tier models by default", async () => {
+    const generate = vi
+      .fn<GenerateContent>()
+      .mockRejectedValueOnce({ status: 429 })
+      .mockRejectedValueOnce({ status: 503 })
+      .mockResolvedValueOnce(validEntries);
+    const parse = createAiParser({
+      apiKey: "test-key",
+      generate,
+      random: () => 0,
+    });
+
+    await expect(parse("Ramesh ne 200 udhaar liya")).resolves.toMatchObject({
+      source: "ai",
+    });
+    expect(generate.mock.calls.map(([model]) => model)).toEqual([
+      "gemini-4-hydrogen",
+      "gemini-4-hydrogen",
+      "gemini-3.8-flash",
+    ]);
+  });
+
   it("does not retry unauthorized responses", async () => {
     const generate = vi.fn<GenerateContent>().mockRejectedValue({ status: 401 });
     const parse = createAiParser({ apiKey: "test-key", generate });
